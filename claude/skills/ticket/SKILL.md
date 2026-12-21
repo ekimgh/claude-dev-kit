@@ -152,6 +152,12 @@ Needs your attention
 ```
 Leave out "Skipped" and "Needs your attention" if they're empty.
 
+End with this one line, then wait:
+```
+Watch the MR for review comments? (y/n) I'll start once you've created it.
+```
+On yes, run `/watch-mr` (it waits for the MR to exist). On no, stop.
+
 ## When blocked
 Stop and show:
 ```

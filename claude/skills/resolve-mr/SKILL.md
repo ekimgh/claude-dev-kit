@@ -75,6 +75,12 @@ If there were only skips and questions (nothing to fix), skip Step 4 entirely.
 ## Step 5: Reply to and resolve every thread
 Only after the push succeeds. For each thread from Step 2, add a reply, then resolve it.
 
+**Re-check first.** Fetch the thread again just before replying
+(`glab api "projects/:fullpath/merge_requests/<IID>/discussions/<discussion id>"`).
+If it has a new non-system note since Step 2, someone replied while you were working:
+post your reply but **don't resolve it**, so the new comment isn't lost. List it under
+"Left open" in the summary.
+
 Reply text (plain, one or two sentences, no greeting):
 - Fixed: `Fixed in <short hash>: <one plain sentence on what changed>.`
 - Skipped: `Not changing this: <one plain sentence on why>.`
@@ -92,16 +98,19 @@ that was fixed; a count is enough.
 
 ```
 Done: !<IID> · <MR title>
-Threads: <n> fixed, <n> skipped, <n> answered. All replied to and resolved.
+Threads: <n> fixed, <n> skipped, <n> answered. All replied to and resolved.  (or: ... <n> left open)
 Tests: related and full suite pass  (or: <n> full-suite failures from these changes, fixed)
 
 Skipped
 - <one line> (from <reviewer>). Reason: <why>
 
+Left open
+- <one line> (from <reviewer>). New reply came in while fixing; next round handles it.
+
 Needs your attention
 - <only verified problems in this MR's own changes that need the user to act>
 ```
-Leave out "Skipped" and "Needs your attention" if they're empty. Skipped lists
+Leave out "Skipped", "Left open" and "Needs your attention" if they're empty. Skipped lists
 reviewer threads only. Findings from your own /code-review rounds that are
 outside the MR's changes, pre-existing, or nits are dropped silently; never
 offer them as extra work.

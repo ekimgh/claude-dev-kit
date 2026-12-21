@@ -25,6 +25,7 @@ Update with `git -C ~/claude-dev-kit pull`. Remove with `./install.sh --remove`.
 |---|---|
 | `/ticket ENG-123` | Brief + plain-language plan → you accept → implement, test, review twice, full suite in background, push, MR link |
 | `/resolve-mr [MR]` | Fixes unresolved MR review threads on the same branch, pushes, replies to and resolves each thread |
+| `/watch-mr [MR]` | Checks an MR every 10 min, runs `/resolve-mr` on new threads, asks before deleting the Orca worktree once merged |
 | `/project-onboard` | Short read-only tour of an unfamiliar codebase |
 | `/project-setup` | Installs dependencies, starts local services, proves tests run, records the commands |
 | `/prod-investigate` | Root cause of a prod issue using AppSignal, Graylog and Postgres (needs connectors) |
