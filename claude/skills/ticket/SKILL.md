@@ -47,6 +47,9 @@ Data changes
 How we'll know it works
 <1–2 sentences describing the result in user terms>
 
+Branch: <ENG-123/short-slug>  (current: <current branch>, will be renamed)
+  ← show the "current/renamed" part only when the current branch doesn't match
+
 Accept / reject?
 ```
 
@@ -65,10 +68,17 @@ unclear), update the plan, show the whole brief + plan again, and wait again.
 
 Give a one-line progress update at each numbered step. Nothing more.
 
-1. **Branch.** Make sure the working tree is clean (if not, you're blocked). Update the
-   default branch from origin, then create `ENG-123/short-slug` from it (ID exactly as
-   Linear shows it, slug 2–5 words, lowercase, hyphens). If you're already in a
-   worktree or branch for this ticket, use it.
+1. **Branch.** The branch name **must** be exactly `ENG-123/short-slug` (ID exactly as
+   Linear shows it, uppercase, then `/`, then a 2–5 word lowercase hyphenated slug).
+   GitLab hooks trigger on this format, so never push any other name.
+   Make sure the working tree is clean (if not, you're blocked). Update the default
+   branch from origin.
+   - Not on a ticket branch yet: create the approved name from the default branch.
+   - Already in a worktree/branch for this ticket (e.g. Orca created one): reuse it
+     only if its name matches the format exactly. If it doesn't (e.g.
+     `erickim/core-45-...`), rename it locally with `git branch -m <approved name>`
+     before any commit or push. The plan's `Branch:` line must already have shown
+     this rename, so the user approved it.
 2. **Implement** the plan. If you find the plan is wrong, you're blocked: don't improvise.
 3. **Test the changed areas only.** Add or update tests for the new behavior. Run only
    the tests related to what you changed. Fix failures. Up to 3 attempts per failure.
@@ -106,6 +116,10 @@ Give a one-line progress update at each numbered step. Nothing more.
 7. **Full test suite, in the background.** Start the project's full test command as a
    background command so the user can keep working, and say:
    `Full suite running in the background (~<estimate if you know it>).`
+   While it runs, check its output every few minutes (a Monitor or scheduled check, not a
+   long sleep). If it's stuck (no new output, or the same error repeating, like a lost
+   database connection) or failures keep piling up, stop it and treat it as blocked. Don't
+   wait for it to end on its own.
    When it finishes:
    - **Passes** → continue to step 8.
    - **Fails because of this change** → fix it, then re-run **only the failed tests**,

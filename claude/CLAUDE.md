@@ -18,6 +18,10 @@ A project's own CLAUDE.md wins if it disagrees with this file.
 - While working: run only the tests for the areas you changed.
 - **Never run the full test suite on your own.** It's slow. Run it only when I ask, or
   when a skill (like `/ticket`) says to, and then always in the background so we can keep working.
+- **Watch a running full suite; don't just wait for it to finish.** Check its output every
+  few minutes. Stop it right away if it's stuck (no new output, or the same error repeating,
+  like a lost database connection) or if failures keep piling up. Then tell me what broke in
+  one line, and fix it if it's on our side or ask me.
 - When it would be a good time for the full suite, tell me in one line.
 - If tests fail or you couldn't run them, say so in the first line. Never claim it works without running it.
 
@@ -31,7 +35,11 @@ Use the built-in `/code-review`. Besides correctness bugs, always check:
 
 ## Git
 - Never commit or push to `main`/`master`. Always work on a branch.
+  Exception: `~/claude-dev-kit` is my personal repo. Commit and push straight to `main`
+  there, and the branch-name and ticket rules don't apply.
 - Branch names: `ENG-123/short-description` (ticket ID as Linear shows it, then a short slug).
+  GitLab hooks key off this exact format. Orca-created branches (`erickim/eng-123-...`)
+  don't match: rename them with `git branch -m` before any commit or push.
 - Commit messages: `ENG-123: Short imperative summary`. Add a body only if it's needed.
 - Never force-push, never rewrite pushed history, never merge MRs.
 

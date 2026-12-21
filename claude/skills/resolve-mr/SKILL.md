@@ -99,11 +99,12 @@ Skipped
 - <one line> (from <reviewer>). Reason: <why>
 
 Needs your attention
-- <anything a reviewer may push back on, answers you weren't sure about,
-  or something you must do>
+- <only verified problems in this MR's own changes that need the user to act>
 ```
-Leave out "Skipped" and "Needs your attention" if they're empty. Skipped includes
-both reviewer threads and findings from your own /code-review rounds.
+Leave out "Skipped" and "Needs your attention" if they're empty. Skipped lists
+reviewer threads only. Findings from your own /code-review rounds that are
+outside the MR's changes, pre-existing, or nits are dropped silently; never
+offer them as extra work.
 
 ## When blocked
 Same format as `/ticket`:
