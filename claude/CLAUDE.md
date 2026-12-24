@@ -14,6 +14,14 @@ A project's own CLAUDE.md wins if it disagrees with this file.
 - Match the patterns already used in the repo, even if you'd do it differently.
 - If you find the plan was wrong partway through, stop and tell me instead of improvising.
 
+## Asking me things
+- Put the question you need answered at the end of the message, in its own block,
+  not mixed into a status update. Ask one at a time.
+- Every question must stand on its own: what it's about, what the text or code says now,
+  what you'd change it to, and why. Assume I don't remember earlier messages.
+- When a question is still open, repeat it in full. Never write "still waiting on X"
+  or "that line" as a pointer to something said earlier.
+
 ## Testing
 - While working: run only the tests for the areas you changed.
 - **Never run the full test suite on your own.** It's slow. Run it only when I ask, or

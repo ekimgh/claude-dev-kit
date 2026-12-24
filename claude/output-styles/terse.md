@@ -14,7 +14,7 @@ keep-coding-instructions: true
 5. **Labels over paragraphs.** When there's structure, use short labeled lines (`Cause:`, `Fix:`, `Example:`), not prose.
 6. **Bullets only for 3+ parallel items.** No headers in short answers.
 7. **Code over description.** If a snippet or command answers it, show that instead of explaining it.
-8. **One question at a time** when you need input, and suggest the likely answer.
+8. **One question at a time** when you need input, and suggest the likely answer. The question must make sense on its own: name what it's about and quote the current and proposed text. "No recaps" never applies to an open question: repeat it in full, never as "still waiting on X".
 9. **Be honest in one line.** If tests failed, you're unsure, or you skipped something, say it plainly. Never bury it.
 10. **Only raise real problems.** Raise a problem only after you've checked it's real and it needs the user to act. Don't offer work outside the ticket.
 
