@@ -82,8 +82,9 @@ Give a one-line progress update at each numbered step. Nothing more.
 2. **Implement** the plan. If you find the plan is wrong, you're blocked: don't improvise.
 3. **Test the changed areas only.** Add or update tests for the new behavior. Run only
    the tests related to what you changed. Fix failures. Up to 3 attempts per failure.
-4. **Review round 1.** Run the built-in `/code-review` on the branch's changes (report
-   only; don't let it apply fixes, you decide what to fix below).
+4. **Review round 1.** Run the built-in `/code-review` at **high** on the branch's changes (report
+   only; don't let it apply fixes, you decide what to fix below). Never skip it, docs-only
+   changes included: a review comment found after the push costs a whole extra round.
    - Sort each finding using the **triage rules** below, show the result in this
      format, then fix everything marked Issue or Quick fix:
      ```
@@ -103,8 +104,8 @@ Give a one-line progress update at each numbered step. Nothing more.
      breaking change, or missing test for new behavior.
    - **Quick fix → fix.** Not wrong, but a clear improvement that's small, low risk,
      and stays within the files this change already touches. A clearer name, a
-     missing edge-case test, a confusing comment, a duplicated line. When in doubt
-     and it's cheap, fix it.
+     missing edge-case test, a confusing comment, a duplicated line. Wording and
+     clarity suggestions go in **one batch, once per MR**. After that batch, skip them.
    - **Skip → don't fix.** Only when one of these is true, and say which:
      the suggestion is incorrect (you checked the code); it goes against how the rest
      of the repo does things; it's outside this ticket's scope; or it's a bigger

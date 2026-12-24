@@ -36,12 +36,17 @@ If there are none, say `No unresolved threads on !<IID>.` and stop.
 Use the same triage rules as `/ticket`:
 - **Issue → fix.** It's actually wrong: a bug, data risk, security problem,
   breaking change, or missing test for new behavior.
-- **Quick fix → fix.** Not wrong, but a clear improvement that's small, low risk, and
-  stays within the files this MR already touches. A reviewer asking for it is a good
-  reason on its own. When in doubt and it's cheap, fix it.
-- **Skip → don't fix.** Only when one of these is true, and say which: the suggestion
+- **Quick fix → fix, but only once per MR.** Not wrong, but a clear improvement that's
+  small, low risk, and stays within the files this MR already touches: wording, naming,
+  clarity, a missing count. All of them go in **one batch, once per MR**. If an earlier
+  round of this MR already pushed such a batch (an `Address review comments` commit), every
+  later one is a **Skip** (`wording only; this MR already had its one wording pass`).
+  A person asking for it counts; an automated reviewer asking does not make it an Issue.
+- **Skip → don't fix.** When one of these is true, and say which: the suggestion
   is incorrect (you checked the code); it goes against how the rest of the repo does
-  things; it's outside this MR's scope; or it's a bigger change with little benefit.
+  things; it's outside this MR's scope; it's a bigger change with little benefit; or it's
+  wording after this MR's one wording pass. Review comments are suggestions, not orders:
+  only an Issue must be fixed.
 - **Question:** the reviewer asked something rather than requested a change. Answer it
   in the reply. If the answer reveals a problem, treat it as an Issue or Quick fix.
 
@@ -62,10 +67,11 @@ Question (from <reviewer name>): <one line, and the answer>
 1. **Fix** each real issue. If a fix would be a big change of direction from the
    original plan, you're blocked: explain it instead of doing it.
 2. **Test the changed areas only.** Run related tests; fix failures (up to 3 attempts each).
-3. **Review round 1 and 2** with the built-in `/code-review` on the new changes, exactly
-   like `/ticket` (report only; you decide what to fix).
-4. **Commit** on the MR's branch: `ENG-123: Address review comments`. A separate commit
-   per thread is fine if the fixes are unrelated. Note each commit's short hash.
+3. **Review round 1 and 2** with the built-in `/code-review` at **high** on the new changes,
+   exactly like `/ticket` (report only; you decide what to fix). Never skip them, docs-only
+   fixes included: an unreviewed fix comes back as the next round of comments.
+4. **Commit** on the MR's branch: one commit per round, `ENG-123: Address review comments`.
+   Note its short hash.
 5. **Full suite in the background**, same rules as `/ticket` step 7: if something fails
    because of these changes, fix it and re-run only the failed tests in their files.
 6. **Push** to the same branch: `git push`. No MR link is expected, since the MR exists.

@@ -38,7 +38,11 @@ Run from the repo, as a **background** Bash command with `timeout: 7200000`:
 Then stop and wait for it to finish. Don't poll it or sleep.
 
 ## Step 3: When it finishes, act on its line
-- **`THREADS <n>`** → run `/resolve-mr <IID>` fully. Then:
+- **`THREADS <n>`** → count the rounds of this watch. **On the 3rd round, don't run
+  `/resolve-mr`.** Stop and tell the user it is looping, in one block: how many rounds and
+  threads so far, what kind of comments keep coming (and whether they are about the MR's
+  own changes or older text), and what you'd do instead (usually: decline the rest as
+  Skip without pushing). Wait for their answer. Otherwise, run `/resolve-mr <IID>` fully. Then:
   - Finished normally → go back to Step 2. Threads left open because someone
     replied mid-round are picked up by the next check.
   - **Blocked** → don't restart the watcher (the same threads would wake it right
